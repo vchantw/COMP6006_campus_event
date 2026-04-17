@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid">
+    <h2 class="text-center">Event List</h2>
+
+    <table class="table table-striped ">
+        <thead class="table-dark">
+            <tr>
+                <th>Event Name</th>
+                <th>Description</th>
+                <th>Location</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Category</th>
+                <th>Contact Name</th>
+                <th>Contact Email</th>
+                <th>Event Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for event in events %}
+            <tr>
+                <td>{{ event.title }}</td>
+                <td>{{ event.description }}</td>
+                <td>{{ event.location }}</td>
+                <td>{{ event.start_datetime }}</td>
+                <td>{{ event.end_datetime }}</td>
+                <td>{{ event.category.name }}</td>
+                <td>{{ event.contact_name }}</td>
+                <td>{{ event.contact_email }}</td>
+                <td>
+                    <a href="{% url 'event_detail' event.id %}" class="btn-sm btn-info">
+                        View
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

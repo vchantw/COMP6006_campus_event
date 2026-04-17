@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <table class="table table-striped" style="table-layout: auto;">
+        <thead class="table-dark">
+            <tr  class="text-center">
+                <th>Category Name</th>
+                <th>Events</th>
+            </tr>
+        </thead>
+
+        <tbody  class="text-center">
+            {% for cat in category %}
+            <tr>
+                <td>{{ cat.name }}</td>
+                <td>
+                    <a 
+                        href="{% url 'category_events' cat.id %}" class="btn-sm btn-info">
+                        View
+                    </a>
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

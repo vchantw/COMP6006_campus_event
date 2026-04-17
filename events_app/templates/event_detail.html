@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">   
+<h2 class="text-center">Event Details</h2>
+<dl>
+    <dt>Event Name</dt>
+    <dd>{{ event.title }}</dd>
+    <dt>Description</dt>
+    <dd>{{ event.description }}</dd>
+    <dt>Location</dt>
+    <dd>{{ event.location }}</dd>
+    <dt>Start Date</dt>
+    <dd>{{ event.start_datetime }}</dd>
+    <dt>End Date</dt>
+    <dd>{{ event.end_datetime }}</dd>
+    <dt>Category</dt>
+    <dd>{{ event.category }}</dd>
+    <dt>Contact Name</dt>
+    <dd>{{ event.contact_name }}</dd>
+    <dt>Contact Email</dt>
+    <dd>{{ event.contact_email }}</dd>
+    <a href="{% url 'event_list' %}" class="btn btn-secondary mt-3">Back</a>
+</dl>
+</div>
+{% endblock %}
